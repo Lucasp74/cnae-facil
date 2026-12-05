@@ -19,7 +19,7 @@ Os caminhos abaixo ficam ao lado deste `SKILL.md` quando a skill é instalada co
 | `regras/mei.md` | Quem pode ser MEI, limites por ano, quanto paga |
 | `regras/simples-nacional.md` | Anexos I a V, Fator R, lista de atividades por anexo, CNAEs proibidos, como pagar menos sem risco |
 | `regras/versoes-antigas.md` | Códigos que não existem mais |
-| `dados/mei-ocupacoes.json`, `dados/simples-impeditivos.json` | Listas oficiais da Resolução CGSN 140/2018 |
+| `dados/mei-ocupacoes.json`, `dados/simples-impeditivos.json` | Listas oficiais da Resolução CGSN 140/2018, só no repositório. O plugin não as inclui: a situação de MEI e Simples de cada código já está nos arquivos de `cnae/`. |
 
 ## Passo a passo
 

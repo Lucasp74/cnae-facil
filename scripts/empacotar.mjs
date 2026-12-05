@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // Aumente a cada versão publicada: quem instalou só recebe a atualização quando este número muda.
-const version = "1.0.1";
+const version = "1.0.2";
 
 const raiz = fileURLToPath(new URL("..", import.meta.url));
 const plugin = join(raiz, "plugin");
@@ -19,12 +19,13 @@ const copiar = (de, para) => {
 };
 
 rmSync(plugin, { recursive: true, force: true });
-mkdirSync(join(skill, "dados"), { recursive: true });
+// O diretório da Anthropic só aceita .md (além de plugin.json e do ícone) de organizações não verificadas,
+// por isso os .json de dados/ ficam fora: a situação de MEI e Simples já está em cnae/.
+mkdirSync(skill, { recursive: true });
 mkdirSync(join(plugin, ".claude-plugin"));
 
 copiar(join(raiz, ".claude", "skills", "cnae-facil", "SKILL.md"), join(skill, "SKILL.md"));
 for (const pasta of ["cnae", "regras", "solucoes"]) copiar(join(raiz, pasta), join(skill, pasta));
-for (const f of ["mei-ocupacoes.json", "simples-impeditivos.json"]) copiar(join(raiz, "dados", f), join(skill, "dados", f));
 
 writeFileSync(join(plugin, ".claude-plugin", "plugin.json"), JSON.stringify({
   name: "cnae-facil",
