@@ -47,7 +47,7 @@ async function api(caminho, parametros = {}) {
   const url = new URL(caminho, "https://api.mercadopago.com");
   Object.entries(parametros).forEach(([k, v]) => url.searchParams.set(k, v));
   const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
-  if (!r.ok) throw new Error(`Mercado Pago respondeu ${r.status} em ${url.pathname}`);
+  if (!r.ok) throw Object.assign(new Error(`Mercado Pago respondeu ${r.status} em ${url.pathname}`), { status: r.status });
   return r.json();
 }
 
@@ -55,7 +55,10 @@ async function api(caminho, parametros = {}) {
 // com o id dessa preferência e o título do link. Pagamentos sem pedido (Pix na chave, maquininha) não são do link.
 async function origem(p) {
   if (!p.order?.id) return null;
-  const pedido = await api(`/merchant_orders/${p.order.id}`);
+  // Pedidos de outras vendas da conta (de outra integração, por exemplo) podem não ser visíveis para
+  // esta aplicação: a API responde 404. Esses pagamentos não são do link de doação.
+  const pedido = await api(`/merchant_orders/${p.order.id}`).catch(e => { if (e.status === 404) return null; throw e; });
+  if (!pedido) return null;
   return { preferencia: pedido.preference_id || null, titulo: pedido.items?.[0]?.title?.trim() || null };
 }
 

@@ -19,7 +19,8 @@ Os caminhos abaixo ficam ao lado deste `SKILL.md` quando a skill é instalada co
 | `regras/mei.md` | Quem pode ser MEI, limites por ano, quanto paga |
 | `regras/simples-nacional.md` | Anexos I a V, Fator R, lista de atividades por anexo, CNAEs proibidos, como pagar menos sem risco |
 | `regras/versoes-antigas.md` | Códigos que não existem mais |
-| `dados/mei-ocupacoes.json`, `dados/simples-impeditivos.json` | Listas oficiais da Resolução CGSN 140/2018, só no repositório. O plugin não as inclui: a situação de MEI e Simples de cada código já está nos arquivos de `cnae/`. |
+| `cnae/indice.md` | Só na versão enxuta do plugin do diretório da Anthropic, no lugar dos arquivos acima: as 1.332 subclasses, uma por linha, com descrição, `Simples:` e `MEI:`, sem a lista de atividades nem as notas |
+| `dados/mei-ocupacoes.json`, `dados/simples-impeditivos.json` | Listas oficiais da Resolução CGSN 140/2018, só no repositório. A situação de MEI e Simples de cada código já está nos arquivos de `cnae/`. |
 
 ## Passo a passo
 
@@ -38,6 +39,7 @@ Se o usuário não disse, pergunte só o que muda a resposta:
 1. Procure um arquivo em `solucoes/` que corresponda ao negócio e use as recomendações dele.
 2. Se não houver, busque nos arquivos de `cnae/` por palavras do negócio, em maiúsculas e com e sem acento (por exemplo `grep -ri "PADARIA" cnae/`). Cada linha de atividade termina com o código da subclasse.
 3. Leia a classe inteira de cada candidato, inclusive as notas **Inclui** e **Não inclui**, para confirmar que o código descreve a atividade. A nota "Não inclui" diz qual é o código certo quando aquele não serve.
+4. Se só existir `cnae/indice.md` (versão enxuta), busque nele pela descrição das subclasses, pensando também em sinônimos e no termo técnico da atividade (por exemplo, uma hamburgueria está em "LANCHONETES, CASAS DE CHÁ, DE SUCOS E SIMILARES"). Como essa versão não tem as notas de inclui e não inclui, diga ao usuário que a lista completa de atividades está em https://github.com/Lucasp74/cnae-facil/tree/main/cnae para conferir o código.
 
 ### 3. Para cada código, verifique o imposto
 

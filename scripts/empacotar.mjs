@@ -1,11 +1,11 @@
 // Monta a pasta plugin/ que o Claude instala: a skill com os dados ao lado dela.
 // Rode depois de mudar a skill, cnae/, regras/, dados/ ou solucoes/: node scripts/empacotar.mjs
-import { copyFileSync, readdirSync, rmSync, mkdirSync, writeFileSync, statSync } from "node:fs";
+import { copyFileSync, readdirSync, rmSync, mkdirSync, writeFileSync, statSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // Aumente a cada versão publicada: quem instalou só recebe a atualização quando este número muda.
-const version = "1.0.2";
+const version = "1.0.3";
 
 const raiz = fileURLToPath(new URL("..", import.meta.url));
 const plugin = join(raiz, "plugin");
@@ -25,7 +25,23 @@ mkdirSync(skill, { recursive: true });
 mkdirSync(join(plugin, ".claude-plugin"));
 
 copiar(join(raiz, ".claude", "skills", "cnae-facil", "SKILL.md"), join(skill, "SKILL.md"));
-for (const pasta of ["cnae", "regras", "solucoes"]) copiar(join(raiz, pasta), join(skill, pasta));
+for (const pasta of ["regras", "solucoes"]) copiar(join(raiz, pasta), join(skill, pasta));
+
+// O diretório só aceita até 500 KiB de texto de organizações não verificadas, e cnae/ completo tem ~2 MB.
+// O plugin leva um índice enxuto: código, descrição, MEI e Simples de cada subclasse, sem a lista de atividades.
+// O pacote .zip da Release e o repositório continuam com cnae/ completo.
+const indice = ["# Índice enxuto da CNAE 2.3", "", "Versão enxuta para o plugin: as 1.332 subclasses com MEI e Simples Nacional, sem a lista de atividades. A lista completa está em https://github.com/Lucasp74/cnae-facil/tree/main/cnae.", ""];
+for (const arq of readdirSync(join(raiz, "cnae")).filter(f => /^\d{2}-.*\.md$/.test(f)).sort()) {
+  for (const l of readFileSync(join(raiz, "cnae", arq), "utf8").split("\n")) {
+    let m;
+    if ((m = /^# Divisão (\d{2}): (.*)/.exec(l))) indice.push("", `## ${m[1]} ${m[2]}`, "");
+    else if ((m = /^#### (\S+): (.*)/.exec(l))) indice.push(`- ${m[1]} ${m[2].trim()}`);
+    else if ((m = /^- Simples Nacional: (\*\*)?(\p{L}+)/u.exec(l))) indice[indice.length - 1] += ` · Simples: ${m[2]}`;
+    else if ((m = /^- MEI: (.*)/.exec(l))) indice[indice.length - 1] += ` · MEI: ${m[1].replace(/\*\*/g, "")}`;
+  }
+}
+mkdirSync(join(skill, "cnae"));
+writeFileSync(join(skill, "cnae", "indice.md"), indice.join("\n") + "\n");
 
 writeFileSync(join(plugin, ".claude-plugin", "plugin.json"), JSON.stringify({
   name: "cnae-facil",
@@ -63,4 +79,12 @@ As recomendações são informativas e não substituem um contador.
 
 Projeto, fontes e licença: https://github.com/Lucasp74/cnae-facil
 `);
-console.log(`plugin/ montado (versão ${version}).`);
+// Conferências: o índice tem todas as subclasses e o texto do plugin cabe no limite do diretório.
+const texto = d => readdirSync(d).reduce((s, n) => {
+  const p = join(d, n);
+  return s + (statSync(p).isDirectory() ? texto(p) : n.endsWith(".png") ? 0 : statSync(p).size);
+}, 0);
+const subclasses = indice.filter(l => l.startsWith("- ")).length;
+const kib = texto(plugin) / 1024;
+if (subclasses !== 1332 || kib > 500) { console.error(`ERRO: ${subclasses} subclasses no índice, ${kib.toFixed(0)} KiB de texto (limite 500).`); process.exit(1); }
+console.log(`plugin/ montado (versão ${version}): ${subclasses} subclasses, ${kib.toFixed(0)} KiB de texto.`);

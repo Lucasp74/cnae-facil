@@ -1,6 +1,7 @@
 name: Publicar pacote da skill
 
-# Gera o .zip da skill (para instalar no chat do Claude) e publica como Release.
+# Gera o .zip da skill completa (para instalar no chat do Claude) e publica como Release.
+# O plugin do diretório da Anthropic é uma versão enxuta; este pacote leva cnae/ completo.
 # Rode depois de "node scripts/empacotar.mjs" e de aumentar a versão no script.
 on:
   workflow_dispatch:
@@ -14,7 +15,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Montar o zip
-        run: cd plugin/skills && zip -qr "$GITHUB_WORKSPACE/cnae-facil-skill.zip" cnae-facil
+        run: |
+          mkdir -p pacote/cnae-facil/dados
+          cp .claude/skills/cnae-facil/SKILL.md pacote/cnae-facil/
+          cp -r cnae regras solucoes pacote/cnae-facil/
+          cp dados/mei-ocupacoes.json dados/simples-impeditivos.json pacote/cnae-facil/dados/
+          cd pacote && zip -qr "$GITHUB_WORKSPACE/cnae-facil-skill.zip" cnae-facil
       - name: Publicar a Release
         env:
           GH_TOKEN: ${{ github.token }}
