@@ -1,6 +1,6 @@
 # Índice enxuto da CNAE 2.3
 
-Versão enxuta para o plugin: as 1.332 subclasses com MEI e Simples Nacional, sem a lista de atividades. A lista completa está em https://github.com/Lucasp74/cnae-facil/tree/main/cnae.
+Versão enxuta para o plugin: as 1.332 subclasses com MEI e Simples Nacional, sem a lista de atividades. A lista completa está no repositório CNAE Fácil.
 
 
 ## 01 AGRICULTURA, PECUÁRIA E SERVIÇOS RELACIONADOS

@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // Aumente a cada versão publicada: quem instalou só recebe a atualização quando este número muda.
-const version = "1.0.3";
+const version = "1.0.4";
 
 const raiz = fileURLToPath(new URL("..", import.meta.url));
 const plugin = join(raiz, "plugin");
@@ -30,7 +30,7 @@ for (const pasta of ["regras", "solucoes"]) copiar(join(raiz, pasta), join(skill
 // O diretório só aceita até 500 KiB de texto de organizações não verificadas, e cnae/ completo tem ~2 MB.
 // O plugin leva um índice enxuto: código, descrição, MEI e Simples de cada subclasse, sem a lista de atividades.
 // O pacote .zip da Release e o repositório continuam com cnae/ completo.
-const indice = ["# Índice enxuto da CNAE 2.3", "", "Versão enxuta para o plugin: as 1.332 subclasses com MEI e Simples Nacional, sem a lista de atividades. A lista completa está em https://github.com/Lucasp74/cnae-facil/tree/main/cnae.", ""];
+const indice = ["# Índice enxuto da CNAE 2.3", "", "Versão enxuta para o plugin: as 1.332 subclasses com MEI e Simples Nacional, sem a lista de atividades. A lista completa está no repositório CNAE Fácil.", ""];
 for (const arq of readdirSync(join(raiz, "cnae")).filter(f => /^\d{2}-.*\.md$/.test(f)).sort()) {
   for (const l of readFileSync(join(raiz, "cnae", arq), "utf8").split("\n")) {
     let m;
@@ -48,9 +48,8 @@ writeFileSync(join(plugin, ".claude-plugin", "plugin.json"), JSON.stringify({
   displayName: "CNAE Fácil",
   version,
   description: "Recomenda os CNAEs corretos para o CNPJ de qualquer negócio e o enquadramento que paga menos imposto dentro da lei (MEI, Simples Nacional, Fator R), com dados oficiais do IBGE e da Receita Federal.",
-  author: { name: "Lucasp74", url: "https://github.com/Lucasp74" },
-  homepage: "https://github.com/Lucasp74/cnae-facil",
-  repository: "https://github.com/Lucasp74/cnae-facil",
+  // Sem homepage, repository nem author.url: o diretório recusa endereços web nos arquivos do plugin.
+  author: { name: "Lucasp74" },
   license: "MIT",
   keywords: ["cnae", "cnpj", "mei", "simples-nacional", "empreendedorismo", "brasil"],
 }, null, 2) + "\n");
@@ -67,7 +66,7 @@ A skill \`cnae-facil\` entende o negócio, encontra os códigos nas 1.332 subcla
 
 ## Como usar
 
-Depois de instalar, pergunte em português, por exemplo: "Vou abrir uma padaria que fabrica e vende pão. Qual CNAE uso e como pago menos imposto?". A skill é ativada sozinha. Também é possível chamá-la com \`/cnae-facil:cnae-facil\`.
+Pergunte em português, por exemplo: "Vou abrir uma padaria que fabrica e vende pão. Qual CNAE uso e como pago menos imposto?". A skill é ativada sozinha quando o assunto é CNAE, CNPJ, MEI ou Simples Nacional.
 
 ## Configuração
 
@@ -75,10 +74,22 @@ Nenhuma. O plugin não usa chaves, senhas nem conexões externas: todos os dados
 
 ## Aviso
 
-As recomendações são informativas e não substituem um contador.
-
-Projeto, fontes e licença: https://github.com/Lucasp74/cnae-facil
+As recomendações são informativas e não substituem um contador. Licença MIT.
 `);
+
+// O diretório recusa plugin com endereço web, passo de instalação ou comando no texto.
+// Para de vez se algum arquivo do plugin tiver um deles, antes de publicar uma versão que seria recusada.
+const proibido = /https?:\/\/|www\.|\b[\w-]+\.(?:com|org|net|io|gov)(?:\.br)?\b|\bdownload|\.zip\b|`(?:grep|node|npm|npx|git|claude|curl|\/)[^`]*`/i;
+const verificar = d => readdirSync(d).forEach(n => {
+  const p = join(d, n);
+  if (statSync(p).isDirectory()) return verificar(p);
+  if (n.endsWith(".png")) return;
+  readFileSync(p, "utf8").split("\n").forEach((l, i) => {
+    const m = proibido.exec(l);
+    if (m) { console.error(`ERRO: ${p}:${i + 1} tem "${m[0]}" (endereço web ou comando).`); process.exit(1); }
+  });
+});
+verificar(plugin);
 // Conferências: o índice tem todas as subclasses e o texto do plugin cabe no limite do diretório.
 const texto = d => readdirSync(d).reduce((s, n) => {
   const p = join(d, n);

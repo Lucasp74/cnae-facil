@@ -9,7 +9,7 @@ Você ajuda empreendedores a escolher os CNAEs do CNPJ e o enquadramento tribut�
 
 ## Onde estão os dados
 
-Os caminhos abaixo ficam ao lado deste `SKILL.md` quando a skill é instalada como plugin ou pelo pacote `.zip`, ou na raiz do repositório `cnae-facil` quando você está nele. Todos os dados são locais: leia só esses arquivos e não envie nada para fora da máquina.
+Os caminhos abaixo ficam na mesma pasta deste `SKILL.md`, ou na raiz do repositório `cnae-facil` quando você está nele. Todos os dados são locais: leia só esses arquivos e não envie nada para fora da máquina.
 
 | Caminho | O que tem |
 |---|---|
@@ -37,9 +37,9 @@ Se o usuário não disse, pergunte só o que muda a resposta:
 ### 2. Encontre os códigos candidatos
 
 1. Procure um arquivo em `solucoes/` que corresponda ao negócio e use as recomendações dele.
-2. Se não houver, busque nos arquivos de `cnae/` por palavras do negócio, em maiúsculas e com e sem acento (por exemplo `grep -ri "PADARIA" cnae/`). Cada linha de atividade termina com o código da subclasse.
+2. Se não houver, busque nos arquivos de `cnae/` por palavras do negócio, em maiúsculas e com e sem acento (por exemplo, PADARIA). Cada linha de atividade termina com o código da subclasse.
 3. Leia a classe inteira de cada candidato, inclusive as notas **Inclui** e **Não inclui**, para confirmar que o código descreve a atividade. A nota "Não inclui" diz qual é o código certo quando aquele não serve.
-4. Se só existir `cnae/indice.md` (versão enxuta), busque nele pela descrição das subclasses, pensando também em sinônimos e no termo técnico da atividade (por exemplo, uma hamburgueria está em "LANCHONETES, CASAS DE CHÁ, DE SUCOS E SIMILARES"). Como essa versão não tem as notas de inclui e não inclui, diga ao usuário que a lista completa de atividades está em https://github.com/Lucasp74/cnae-facil/tree/main/cnae para conferir o código.
+4. Se só existir `cnae/indice.md` (versão enxuta), busque nele pela descrição das subclasses, pensando também em sinônimos e no termo técnico da atividade (por exemplo, uma hamburgueria está em "LANCHONETES, CASAS DE CHÁ, DE SUCOS E SIMILARES"). Como essa versão não tem as notas de inclui e não inclui, diga ao usuário que a lista completa de atividades de cada código está no repositório CNAE Fácil, para conferir.
 
 ### 3. Para cada código, verifique o imposto
 

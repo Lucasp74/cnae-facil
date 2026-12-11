@@ -8,7 +8,7 @@ A skill `cnae-facil` entende o negócio, encontra os códigos nas 1.332 subclass
 
 ## Como usar
 
-Depois de instalar, pergunte em português, por exemplo: "Vou abrir uma padaria que fabrica e vende pão. Qual CNAE uso e como pago menos imposto?". A skill é ativada sozinha. Também é possível chamá-la com `/cnae-facil:cnae-facil`.
+Pergunte em português, por exemplo: "Vou abrir uma padaria que fabrica e vende pão. Qual CNAE uso e como pago menos imposto?". A skill é ativada sozinha quando o assunto é CNAE, CNPJ, MEI ou Simples Nacional.
 
 ## Configuração
 
@@ -16,6 +16,4 @@ Nenhuma. O plugin não usa chaves, senhas nem conexões externas: todos os dados
 
 ## Aviso
 
-As recomendações são informativas e não substituem um contador.
-
-Projeto, fontes e licença: https://github.com/Lucasp74/cnae-facil
+As recomendações são informativas e não substituem um contador. Licença MIT.

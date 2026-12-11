@@ -22,6 +22,6 @@ Para abrir ou alterar um CNPJ hoje vale só a **CNAE-Subclasses 2.3** (1.332 có
 | 4713-0/03 Lojas duty free de aeroportos internacionais | 4713-0/05 |
 | 5611-2/02 Bares e outros estabelecimentos especializados em servir bebidas | 5611-2/04 e 5611-2/05 |
 
-Fonte: IBGE/CONCLA, tabela de correspondência CNAE-Subclasses 2.2 x 2.3. Para versões mais antigas, use as tabelas de correspondência em [concla.ibge.gov.br](https://concla.ibge.gov.br/classificacoes/download-concla.html).
+Fonte: IBGE/CONCLA, tabela de correspondência CNAE-Subclasses 2.2 x 2.3. Para versões mais antigas, use as tabelas de correspondência publicadas pela CONCLA, do IBGE.
 
 Se o seu CNPJ tem um código extinto, peça ao contador a atualização para o código correspondente na 2.3. Isso é feito por alteração cadastral na Junta Comercial ou no cartório, conforme o tipo de empresa.
