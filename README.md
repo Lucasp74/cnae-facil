@@ -17,9 +17,9 @@
 
 ## O que é
 
-Descubra quais CNAEs colocar no CNPJ do seu negócio, de qualquer ramo, e qual enquadramento paga menos imposto dentro da lei. Os dados são oficiais (IBGE e Receita Federal) e estão em Markdown, prontos para você ler e para o Claude, o ChatGPT ou qualquer IA usar.
+O **CNAE Fácil** é uma skill gratuita e de código aberto para o Claude, publicada no diretório oficial de plugins do Claude, que indica os CNAEs certos para o CNPJ de qualquer negócio e o enquadramento que paga menos imposto dentro da lei (MEI, Simples Nacional e Fator R). Os dados são oficiais (IBGE e Receita Federal) e estão em Markdown, prontos para você ler e para o Claude, o Codex, o ChatGPT ou qualquer IA usar.
 
-<p align="center"><a href="https://github.com/Lucasp74/cnae-facil/releases/latest/download/cnae-facil-skill.zip"><img src="assets/botao-baixar.svg" alt="Baixar a skill para o Claude (cnae-facil-skill.zip)" width="360"></a><br><a href="#no-chat-do-claude-claudeai-e-app">Como instalar</a></p>
+<p align="center"><a href="https://claude.ai/plugins/id/66246ea4-0629-4106-a4fa-901b40addede%40anthropic-plugin-directory"><img src="assets/botao-diretorio.svg" alt="CNAE Fácil: disponível no diretório do Claude" width="360"></a><br><a href="https://github.com/Lucasp74/cnae-facil/releases/latest/download/cnae-facil-skill.zip"><img src="assets/botao-baixar.svg" alt="Baixar a skill para o Claude (cnae-facil-skill.zip)" width="360"></a><br><a href="#no-chat-do-claude-claudeai-e-app">Como instalar</a></p>
 
 > [!WARNING]
 > Este repositório é informativo e não substitui um contador. Valide a escolha dos CNAEs e do regime tributário antes de registrar ou alterar sua empresa.
@@ -32,6 +32,13 @@ Descubra quais CNAEs colocar no CNPJ do seu negócio, de qualquer ramo, e qual e
 - **Soluções prontas** por tipo de negócio, com o CNAE principal, os secundários e o enquadramento recomendado.
 
 ## Como usar
+
+### Pelo diretório do Claude (mais fácil)
+
+1. Abra a página do [CNAE Fácil no diretório do Claude](https://claude.ai/plugins/id/66246ea4-0629-4106-a4fa-901b40addede%40anthropic-plugin-directory) e clique em **Adicionar**.
+2. Pergunte normalmente, por exemplo: *"Vou abrir uma padaria. Qual CNAE uso e como pago menos imposto?"*.
+
+A versão do diretório é enxuta: tem os 1.332 CNAEs com MEI e Simples, as regras e as soluções, mas não a lista das 17.180 atividades. Para a versão completa, use o pacote `.zip` ou o plugin pelo GitHub, explicados abaixo.
 
 ### Atalho com "/"
 
@@ -96,6 +103,32 @@ Clone o repositório e peça para a IA seguir o [AGENTS.md](AGENTS.md). Ou copie
 2. Se não existir, abra o [índice da CNAE](cnae/README.md) ou use a busca do GitHub neste repositório com uma palavra do seu negócio.
 3. Confira o enquadramento em [regras/mei.md](regras/mei.md) e [regras/simples-nacional.md](regras/simples-nacional.md).
 
+## Perguntas frequentes
+
+### Existe uma skill do Claude para escolher o CNAE?
+
+Sim. O CNAE Fácil é uma skill gratuita publicada no [diretório oficial do Claude](https://claude.ai/plugins/id/66246ea4-0629-4106-a4fa-901b40addede%40anthropic-plugin-directory). Você descreve o negócio em português e ela indica o CNAE principal, os secundários, se pode ser MEI e o enquadramento de menor imposto permitido pela lei. Também funciona no Claude Code e no Codex, que lê o [AGENTS.md](AGENTS.md) deste repositório.
+
+### Qual CNAE usar para abrir uma padaria?
+
+Depende do que gera mais receita. Se a padaria fabrica o que vende, o código é **1091-1/02** (fabricação de produtos de padaria e confeitaria com predominância de produção própria). Se ela mais revende do que fabrica, é **4721-1/02** (padaria e confeitaria com predominância de revenda). Os dois podem ser MEI, nas ocupações de confeiteiro e de comerciante de produtos de panificação.
+
+### Programador pode ser MEI?
+
+Não. Desenvolvimento de software (como **6201-5/01** e **6203-1/00**) não está na lista de ocupações permitidas ao MEI da Resolução CGSN 140/2018. O caminho costuma ser uma microempresa no Simples Nacional, cuidando do Fator R para pagar a alíquota do Anexo III. Veja a [solução para SaaS e software](solucoes/tecnologia/saas.md).
+
+### Como pagar menos imposto no Simples Nacional sendo prestador de serviço?
+
+Muitos serviços intelectuais e técnicos são tributados pelo **Fator R**: se a folha de pagamento, incluindo a retirada dos sócios, for de 28% ou mais da receita, a empresa paga pelo Anexo III, a partir de 6%. Abaixo disso, vai para o Anexo V, a partir de 15,5% (Lei Complementar 123/2006, art. 18). Veja as [regras do Simples Nacional](regras/simples-nacional.md).
+
+### Qual é o limite de faturamento do MEI em 2027?
+
+R$ 110 mil por ano em 2027 e R$ 140 mil a partir de 2028, pela Lei Complementar 238/2026. Em 2026 o limite é R$ 81 mil. A partir de 2027, o MEI também pode ter até 2 empregados. Veja as [regras do MEI](regras/mei.md).
+
+### Posso escolher um CNAE mais barato do que a minha atividade real?
+
+Não. O CNAE precisa descrever o que a empresa faz. Usar um código que não corresponde à atividade para pagar menos imposto é enquadramento indevido e pode gerar cobrança da diferença com multa e a exclusão do Simples Nacional. O CNAE Fácil só indica economias permitidas pela lei.
+
 ## Estrutura
 
 | Pasta ou arquivo | Conteúdo |
@@ -106,6 +139,7 @@ Clone o repositório e peça para a IA seguir o [AGENTS.md](AGENTS.md). Ou copie
 | [dados/](dados/) | Listas oficiais da Resolução CGSN 140/2018: ocupações do MEI e CNAEs proibidos no Simples |
 | [.claude/skills/cnae-facil/](.claude/skills/cnae-facil/SKILL.md) | Skill do Claude Code (texto original) |
 | [plugin/](plugin/) | Plugin instalável, gerado por `node scripts/empacotar.mjs` |
+| [llms.txt](llms.txt) | Resumo do projeto para IAs e buscadores |
 | [scripts/gerar_cnae.mjs](scripts/gerar_cnae.mjs) | Gera a pasta `cnae/` (`node scripts/gerar_cnae.mjs`) |
 
 ## Fontes

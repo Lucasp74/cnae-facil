@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="56" viewBox="0 0 360 56" role="img" aria-label="Disponível no diretório do Claude: instalar com um clique">
+  <rect width="360" height="56" rx="12" fill="#0f2a24"/>
+  <rect x="1" y="1" width="358" height="54" rx="11" fill="none" stroke="#9be38a" stroke-width="2"/>
+  <g fill="none" stroke="#9be38a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M28 21l8-6 8 6v14H28z"/>
+    <path d="M33 35v-7h6v7"/>
+  </g>
+  <g font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" fill="#ffffff">
+    <text x="60" y="27" font-size="17" font-weight="700">Disponível no diretório do Claude</text>
+    <text x="60" y="44" font-size="12" opacity="0.85">Instalar com um clique · plugin oficial</text>
+  </g>
+</svg>
